@@ -242,7 +242,7 @@ npm install
 ```bash
 cd backend
 conda activate captcha-agent
-uvicorn main:app --reload --port 8765
+python main.py
 ```
 
 **前端** (端口 3000)：
@@ -492,8 +492,3 @@ python tests/test_click_captcha.py -i <图片路径>
 
 ---
 
-## 已知问题
-
-1. **字体路径硬编码**：`synthesize.py` 和 `dataset.py` 中写死 `C:/Windows/Fonts/`，Linux 部署需适配
-2. **`generator.py` 依赖 `training/` 目录**：生成验证码时从 `training/click_captcha/data/synthesize` 导入，精简部署需拆分
-3. **测试覆盖率**：`test_agent.py` 只覆盖了规则分类器模式（`use_cnn=False`），CNN 路径未测试
